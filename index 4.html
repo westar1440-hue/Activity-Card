@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+</head>
+<body>
+<title>بطاقة تنفيذ برنامج النشاط الطلابي</title>
+<meta name="claude:search" content="تطبيق عربي لمدرسة إياس بن معاوية المزني الابتدائية لتعبئة بطاقة تنفيذ برنامج النشاط الطلابي وحفظها وتعديلها وتصديرها PDF بمقاس A4.">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3f2;--surface:#fff;--ink:#17353d;--muted:#5a737a;--line:#d3e0df;--accent:#2f6f73;--on-accent:#fff;--soft:#e0eeec;--sand:#f7f0df;--sand-ink:#6b541c;--bad:#a63d3d;--ok:#2e7a4f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10201f;--surface:#19302f;--ink:#e4efee;--muted:#9bb5b5;--line:#2d4a49;--accent:#7cc0bd;--on-accent:#0c1e1e;--soft:#22403e;--sand:#3a321d;--sand-ink:#eadba9;--bad:#f09a9a;--ok:#8fd4ab;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10201f;--surface:#19302f;--ink:#e4efee;--muted:#9bb5b5;--line:#2d4a49;--accent:#7cc0bd;--on-accent:#0c1e1e;--soft:#22403e;--sand:#3a321d;--sand-ink:#eadba9;--bad:#f09a9a;--ok:#8fd4ab;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 Tajawal,"Segoe UI",Tahoma,sans-serif}
+#app{direction:rtl;max-width:920px;margin:auto;padding-block:16px 40px;padding-inline:16px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+header{background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--accent);border-radius:14px;padding:18px;text-align:center}
+.logo{width:96px;height:96px;margin:auto;display:grid;place-items:center}
+.logo img{max-width:96px;max-height:96px}
+.logo svg{width:76px;height:76px;color:var(--accent)}
+.school{font-weight:700;color:var(--muted)}
+h1{margin:2px 0;font-size:clamp(1.35rem,4.5vw,1.9rem);text-wrap:balance}
+h2{margin:0;font-size:1.25rem}
+.link{background:none;border:0;color:var(--accent);text-decoration:underline;font-size:.85rem}
+.notice{background:var(--sand);color:var(--sand-ink);border-radius:10px;padding:10px 14px;margin-block:12px;font-weight:500}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-block:12px;align-items:center}
+.btn{border:1px solid var(--accent);background:var(--surface);color:var(--accent);border-radius:10px;padding:9px 16px;font-weight:700}
+.btn.main{background:var(--accent);color:var(--on-accent)}
+.btn.bad{border-color:var(--bad);color:var(--bad)}
+.state{margin-inline-start:auto;font-size:.9rem;color:var(--muted)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 10px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.tile:hover{border-color:var(--accent)}
+.tile:last-child{grid-column:1/-1}
+.tile i{font-style:normal;background:var(--soft);color:var(--accent);width:74px;height:74px;border-radius:22px;display:grid;place-items:center}
+.tile svg{width:42px;height:42px}
+.tile b{font-size:1.1rem}
+.tile small{color:var(--muted)}
+.tile small.done{color:var(--ok);font-weight:700}
+@media(max-width:480px){.tiles{grid-template-columns:1fr 1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.panel h2{display:flex;gap:10px;align-items:center;margin-bottom:14px}
+.panel h2 svg{width:30px;height:30px;color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+label,.lab{display:flex;flex-direction:column;gap:4px;font-weight:700;min-width:0}
+input,select,textarea{background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:9px 10px;width:100%;font-weight:400;min-width:0}
+input[readonly]{background:var(--soft);font-weight:700;cursor:default}
+fieldset{border:1px solid var(--line);border-radius:12px;margin:0 0 14px;padding:12px}
+legend{font-weight:800;padding-inline:6px}
+.date{display:grid;grid-template-columns:1fr 1.6fr 1.2fr;gap:6px}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.chip{background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:16px 8px;display:flex;flex-direction:column;align-items:center;gap:8px;font-weight:700}
+.chip svg{width:40px;height:40px;color:var(--accent)}
+.chip[aria-pressed="true"]{border-color:var(--accent);background:var(--soft)}
+.chip span:after{content:"";display:block;font-size:.8rem;min-height:1.3em;color:var(--ok)}
+.chip[aria-pressed="true"] span:after{content:"✓ تم الاختيار"}
+.row{display:flex;gap:8px;margin-bottom:8px;align-items:center}
+.hint{color:var(--muted);font-size:.88rem;margin:6px 0}
+.err{color:var(--bad);font-weight:700;margin:8px 0 0}
+#pad{background:#fff;border:1px dashed var(--muted);border-radius:9px;width:100%;max-width:360px;aspect-ratio:36/11;touch-action:none}
+.item{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.item div{flex:1;min-width:180px;overflow-wrap:anywhere}
+#sheet{display:block;width:100%;max-width:700px;margin:auto;height:auto;background:#fff;box-shadow:0 4px 22px #0003}
+#toast{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));inset-inline:16px;margin:auto;max-width:440px;background:var(--ink);color:var(--bg);border-radius:10px;padding:10px 14px;text-align:center;z-index:5}
+#printimg{display:none}
+@media print{@page{size:A4;margin:0}html,body{background:#fff!important;margin:0;padding:0}#app,#toast{display:none!important}#printimg{display:block;width:210mm;height:296.5mm}}
+</style>
+<div id="app" lang="ar">
+<header>
+ <div class="logo" id="logo"></div>
+ <div class="school">مدرسة إياس بن معاوية المزني الابتدائية</div>
+ <h1>بطاقة تنفيذ برنامج النشاط الطلابي</h1>
+ <button class="link" id="logoBtn">رفع شعار المدرسة</button>
+ <input type="file" id="logoFile" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden>
+</header>
+<div class="notice">⚠️ تنبيه: تُعبَّأ هذه البطاقة عند استكمال الحصص المخصصة للبرنامج، وفق دليل الخطط الدراسية، الإصدار السادس.</div>
+<nav class="bar">
+ <button class="btn main" data-act="new">➕ بطاقة جديدة</button>
+ <button class="btn" data-act="home">🏠 الرئيسية</button>
+ <button class="btn" data-act="list">🗂️ البطاقات المحفوظة (<span id="count">…</span>)</button>
+ <button class="btn" data-act="save">💾 حفظ البطاقة</button>
+ <button class="btn" data-act="preview">📄 معاينة وتصدير</button>
+ <span class="state" id="state" role="status"></span>
+</nav>
+<main id="view"></main>
+</div>
+<img id="printimg" alt="">
+<div id="toast" role="status" hidden></div>
+<script>
+(()=>{
+const SCHOOL='مدرسة إياس بن معاوية المزني الابتدائية', TITLE='بطاقة تنفيذ برنامج النشاط الطلابي';
+const LEADER='سامي الأحمدي', PRINCIPAL='عبد الحميد بن هليل';
+const NOTICE='تُعبَّأ هذه البطاقة عند استكمال الحصص المخصصة للبرنامج، وفق دليل الخطط الدراسية، الإصدار السادس.';
+const DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس'];
+const WEEKS='الأول,الثاني,الثالث,الرابع,الخامس,السادس,السابع,الثامن,التاسع,العاشر,الحادي عشر,الثاني عشر,الثالث عشر,الرابع عشر,الخامس عشر,السادس عشر,السابع عشر,الثامن عشر,التاسع عشر'.split(',');
+const MONTHS='محرم,صفر,ربيع الأول,ربيع الآخر,جمادى الأولى,جمادى الآخرة,رجب,شعبان,رمضان,شوال,ذو القعدة,ذو الحجة'.split(',');
+const I=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const BOOK=I('<path d="M12 6c-2-1.5-5-2-9-1v14c4-1 7-.5 9 1 2-1.5 5-2 9-1V5c-4-1-7-.5-9 1zM12 6v14"/>');
+const SECTIONS=[
+['info','بيانات البرنامج',I('<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM8 11h8M8 15h8"/>'),['name','field','periods','term']],
+['time','مدة التنفيذ',I('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15h8"/>'),['sDay','sWeek','sD','sM','eDay','eWeek','eD','eM']],
+['exec','بيانات التنفيذ',I('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5.5 5"/>'),['grade','teacher','students','disabled','parents']],
+['madrasati','منصة مدرستي',I('<rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20M10 9l5 2-5 2z"/>'),['platform']],
+['partners','الشراكات المجتمعية',I('<path d="M12 20s-8-4.8-8-10.5A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.500C20 15.200 12 20 12 20z"/><path d="M8 12h3l1-2 2 4 1-2h1"/>'),['pCount','partners']],
+['notes','الملاحظات',I('<path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/>'),['notes']],
+['approve','الاعتماد',I('<circle cx="12" cy="10" r="7"/><path d="M9 10l2 2 4-4M8 16l-1 6 5-3 5 3-1-6"/>'),['tDate','sig']]];
+const CHOICES=[['بنك الإثراءات',I('<path d="M3 10l9-6 9 6zM5 10v8M9.500 10v8M14.500 10v8M19 10v8M3 20h18"/>')],['التطوير الذاتي',I('<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>')],['قيمنا الغالية',I('<path d="M6 4h12l3 5-9 11L3 9zM3 9h18"/>')],['نادي القراءة',BOOK]];
+
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}};
+const blank=()=>({id:'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),sY:'1448',eY:'1448',platform:[],partners:[''],updated:0});
+const draft=ls.get('ac.draft',null);
+let card=draft?.card||blank(), dirty=!!draft?.dirty, cards=[], logo=ls.get('ac.logo',''), view='home', ready=false, db=null, downloads=null;
+const hosted=!!window.claude?.use;
+
+function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,4200)}
+function status(){$('#state').textContent=dirty?'● تغييرات غير محفوظة':(card.updated?'✓ محفوظة':'بطاقة جديدة')}
+function changed(){dirty=true;ls.set('ac.draft',{card,dirty});status()}
+function logoUI(){$('#logo').innerHTML=logo?`<img alt="شعار المدرسة" src="${esc(logo)}">`:BOOK}
+const validLogo=v=>typeof v==='string'&&v.startsWith('data:image/')?v:'';
+const clean=c=>({...blank(),...c,id:/^[\w-]+$/.test(c.id)?c.id:blank().id,platform:Array.isArray(c.platform)?c.platform:[],partners:Array.isArray(c.partners)&&c.partners.length?c.partners.slice(0,10):[''],sig:validLogo(c.sig)});
+
+/* التخزين: قاعدة بيانات الصفحة عند توفرها، وإلا ذاكرة المتصفح */
+const boot=(async()=>{
+ if(hosted){try{[db,downloads]=await Promise.all([claude.use('db'),claude.use('downloads')])}catch{}}
+ if(db){
+  db.collection('cards').onSnapshot(s=>{cards=s.docs.map(d=>clean({...d.data(),id:d.id}));ready=true;counts();if(view==='list')render()},()=>toast('تعذّر تحميل البطاقات. أعد فتح الصفحة.'));
+  db.doc('settings/school').onSnapshot(s=>{if(s.exists){logo=validLogo(s.data().logo);logoUI()}},()=>{});
+ }else{cards=ls.get('ac.cards',[]).map(clean);ready=true;counts()}
+ if(view==='list')render();
+})();
+function counts(){$('#count').textContent=cards.length}
+
+async function save(){
+ await boot;
+ if(!card.name?.trim()){toast('اكتب اسم البرنامج قبل الحفظ.');go('info');return}
+ card.updated=Date.now();const copy=JSON.parse(JSON.stringify(card));
+ if(db){try{await db.doc('cards/'+card.id).set(copy)}catch{toast('تعذّر الحفظ. قد لا تملك صلاحية الإضافة في هذه الصفحة.');return}}
+ else{const i=cards.findIndex(c=>c.id===card.id);const next=[...cards];i<0?next.push(copy):next[i]=copy;
+  if(!ls.set('ac.cards',next)){toast('تعذّر الحفظ: ذاكرة المتصفح غير متاحة أو ممتلئة.');return}cards=next;counts()}
+ dirty=false;ls.set('ac.draft',{card,dirty});status();toast('تم حفظ البطاقة.');if(view==='list')render();
+}
+async function remove(id){
+ if(db){try{await db.doc('cards/'+id).delete()}catch{toast('تعذّر الحذف.');return}}
+ else{const next=cards.filter(c=>c.id!==id);if(!ls.set('ac.cards',next)){toast('تعذّر الحذف.');return}cards=next;counts();render()}
+ if(card.id===id){card=blank();dirty=false;ls.set('ac.draft',null);status()}
+ toast('حُذفت البطاقة.');
+}
+/* فتح بطاقة أخرى دون فقد التغييرات */
+let armed='';
+function open_(c,key){
+ if(dirty&&armed!==key){armed=key;toast('في البطاقة الحالية تغييرات غير محفوظة. احفظها، أو اضغط مرة أخرى للمتابعة دون حفظ.');return false}
+ armed='';card=c;dirty=false;ls.set('ac.draft',{card,dirty});status();return true;
+}
+
+/* الحقول */
+const opts=(list,v,ph='اختر…')=>`<option value="">${ph}</option>`+list.map(o=>{const[a,b]=Array.isArray(o)?o:[o,o];return`<option value="${esc(a)}"${String(v)===String(a)?' selected':''}>${esc(b)}</option>`}).join('');
+const text=(k,l,x='')=>`<label>${l}<input id="f-${k}" data-k="${k}" value="${esc(card[k])}" maxlength="80" ${x}></label>`;
+const num=(k,l)=>`<label>${l}<input id="f-${k}" data-k="${k}" type="number" inputmode="numeric" min="0" max="9999" value="${esc(card[k])}"></label>`;
+const sel=(k,l,list)=>`<label>${l}<select id="f-${k}" data-k="${k}">${opts(list,card[k])}</select></label>`;
+const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>String(a+i));
+const period=(p,l)=>`<fieldset><legend>${l}</legend><div class="grid">${sel(p+'Day','اليوم',DAYS)}${sel(p+'Week','الأسبوع',WEEKS)}
+<div class="lab">التاريخ الهجري<div class="date">
+<select id="f-${p}D" data-k="${p}D" aria-label="${l}: يوم الشهر">${opts(range(1,30),card[p+'D'],'اليوم')}</select>
+<select id="f-${p}M" data-k="${p}M" aria-label="${l}: الشهر">${opts(MONTHS.map((m,i)=>[String(i+1),m]),card[p+'M'],'الشهر')}</select>
+<select id="f-${p}Y" data-k="${p}Y" aria-label="${l}: السنة">${opts(range(1447,1450),card[p+'Y'],'السنة')}</select></div></div></div></fieldset>`;
+
+const FORMS={
+info:()=>`<div class="grid">${text('name','اسم البرنامج')}${text('field','المجال')}${num('periods','عدد حصص البرنامج')}${sel('term','الفصل الدراسي',['الفصل الدراسي الأول','الفصل الدراسي الثاني'])}</div>`,
+time:()=>period('s','بداية التنفيذ')+period('e','نهاية التنفيذ')+`<p class="hint">عند اختيار التاريخ الهجري يُحدَّد اليوم تلقائيًا حسب تقويم أم القرى، ويمكنك تعديله.</p><p class="err" id="warn"></p>`,
+exec:()=>`<div class="grid">${text('grade','الصف','list="grades"')}${text('teacher','المعلم المنفذ')}${num('students','عدد الطلاب المشاركين')}${num('disabled','عدد الطلاب المشاركين من ذوي الإعاقة')}${num('parents','عدد أولياء الأمور المشاركين في البرنامج')}</div><datalist id="grades">${WEEKS.slice(0,6).map(w=>`<option value="الصف ${w} الابتدائي">`).join('')}</datalist><p class="err" id="warn"></p>`,
+madrasati:()=>`<p class="hint">عند تنفيذ المشاركة عبر منصة مدرستي، اختر أيقونة التنفيذ (يمكن اختيار أكثر من واحدة).</p><div class="chips">${CHOICES.map(([n,i])=>`<button class="chip" data-choice="${n}" aria-pressed="${card.platform.includes(n)}">${i}<span>${n}</span></button>`).join('')}</div>`,
+partners:()=>`<div class="grid">${num('pCount','عدد الشراكات المجتمعية')}</div><p class="lab">أسماء الشراكات المجتمعية</p>${card.partners.map((p,i)=>`<div class="row"><input id="f-p${i}" data-p="${i}" value="${esc(p)}" maxlength="60" aria-label="اسم الشراكة ${i+1}" placeholder="اسم الشراكة ${i+1}">${card.partners.length>1?`<button class="btn bad" data-delp="${i}">حذف</button>`:''}</div>`).join('')}${card.partners.length<10?'<button class="btn" data-act="addp">➕ إضافة شراكة</button>':'<p class="hint">الحد الأعلى عشر شراكات في البطاقة الواحدة.</p>'}`,
+notes:()=>`<label>الملاحظات<textarea id="f-notes" data-k="notes" rows="8" maxlength="700">${esc(card.notes)}</textarea></label><p class="hint">الحد الأعلى 700 حرف لتبقى البطاقة في صفحة واحدة.</p>`,
+approve:()=>`<fieldset><legend>المعلم المنفذ</legend><div class="grid">${text('teacher','الاسم')}${text('tDate','التاريخ','placeholder="مثال: 20 / 7 / 1448هـ"')}</div><p class="lab">التوقيع (اختياري: ارسمه هنا، أو اتركه فارغًا للتوقيع على الورق)</p><canvas id="pad" width="360" height="110" aria-label="مساحة توقيع المعلم"></canvas><div><button class="link" data-act="clearsig">مسح التوقيع</button></div></fieldset>
+<div class="grid">${[['رائد النشاط',LEADER],['مدير المدرسة',PRINCIPAL]].map(([r,n])=>`<fieldset><legend>${r}</legend><label>الاسم (ثابت)<input readonly value="${n}"></label><p class="hint">التاريخ والتوقيع يُتركان فارغين للتعبئة على الورق.</p></fieldset>`).join('')}</div>`};
+
+const filled=k=>k==='platform'?card.platform.length>0:k==='partners'?card.partners.some(p=>p.trim()):!!String(card[k]??'').trim();
+function go(v){view=v;armed='';render();window.scrollTo(0,0)}
+function render(){
+ const el=$('#view');
+ if(view==='home'){
+  el.innerHTML=`<div class="tiles">${SECTIONS.map(([id,t,i,keys])=>{const n=keys.filter(filled).length;return`<button class="tile" data-go="${id}"><i>${i}</i><b>${t}</b><small class="${n===keys.length?'done':''}">${n===0?'اضغط للتعبئة':n===keys.length?'✓ مكتمل':'مكتمل جزئيًا'}</small></button>`}).join('')}</div>`;
+ }else if(view==='list'){
+  const l=[...cards].sort((a,b)=>b.updated-a.updated);
+  el.innerHTML=`<div class="bar"><h2>البطاقات المحفوظة</h2><button class="btn" data-act="export">⬇️ نسخة احتياطية</button><button class="btn" data-act="import">⬆️ استعادة نسخة</button><input type="file" id="imp" accept=".json,application/json" hidden></div><p class="hint">${db?'تُحفظ البطاقات مع هذه الصفحة، ويراها كل من تشاركها معه.':'تُحفظ البطاقات في هذا المتصفح على هذا الجهاز فقط. خذ نسخة احتياطية من وقت لآخر.'}</p>`+
+  (!ready?'<p>جارٍ تحميل البطاقات…</p>':l.length?l.map(c=>`<div class="item"><div><b>${esc(c.name)}</b><br><small>${esc([c.teacher,c.grade,c.term].filter(Boolean).join(' • '))}</small></div><button class="btn main" data-edit="${c.id}">تعديل</button><button class="btn" data-show="${c.id}">عرض</button><button class="btn bad" data-del="${c.id}">حذف</button></div>`).join(''):'<div class="panel">لا توجد بطاقات محفوظة بعد. عبّئ الأقسام ثم اضغط «حفظ البطاقة».</div>');
+ }else if(view==='preview'){
+  el.innerHTML=`<div class="bar"><button class="btn main" data-act="pdf">⬇️ تصدير PDF (A4)</button>${hosted?'':'<button class="btn" data-act="print">🖨️ طباعة</button>'}</div>${hosted?'<p class="hint">للطباعة: صدّر ملف PDF ثم اطبعه بمقاس A4.</p>':''}<canvas id="sheet" role="img" aria-label="البطاقة النهائية"></canvas>`;
+  draw($('#sheet'));
+ }else{
+  const i=SECTIONS.findIndex(s=>s[0]===view),[,t,ic]=SECTIONS[i];
+  el.innerHTML=`<section class="panel"><h2>${ic}${t}</h2>${FORMS[view]()}<div class="bar">${i?`<button class="btn" data-go="${SECTIONS[i-1][0]}">→ السابق</button>`:''}<button class="btn" data-go="home">كل الأقسام</button>${i<6?`<button class="btn main" data-go="${SECTIONS[i+1][0]}">التالي ←</button>`:'<button class="btn main" data-go="preview">معاينة البطاقة</button>'}</div></section>`;
+  if(view==='approve')pad();warn();
+ }
+ status();
+}
+const fmtH=new Intl.DateTimeFormat('en-US-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric',timeZone:'UTC'});
+function weekday(y,m,d){
+ if(!y||!m||!d)return null;
+ let t=Date.UTC(2025,5,1);
+ for(let i=0;i<1600;i++,t+=864e5){const p=Object.fromEntries(fmtH.formatToParts(t).map(x=>[x.type,parseInt(x.value)]));if(p.year==y&&p.month==m&&p.day==d)return new Date(t).getUTCDay()}
+ return null;
+}
+function warn(){
+ const w=$('#warn');if(!w)return;const m=[];
+ if(view==='time'){
+  for(const[p,l]of[['s','البداية'],['e','النهاية']]){const d=weekday(card[p+'Y'],card[p+'M'],card[p+'D']);if(d>4)m.push(`تاريخ ${l} يوافق إجازة نهاية الأسبوع.`);if(d===null&&card[p+'D']==='30'&&card[p+'M'])m.push(`تاريخ ${l}: هذا الشهر 29 يومًا فقط.`)}
+  const k=p=>card[p+'D']&&card[p+'M']&&card[p+'Y']?card[p+'Y']*10000+card[p+'M']*100+ +card[p+'D']:0;
+  if(k('s')&&k('e')&&k('e')<k('s'))m.push('تاريخ نهاية التنفيذ يسبق تاريخ بدايته.');
+ }
+ if(view==='exec'&&card.disabled!==''&&+card.disabled>+(card.students||0)&&card.students)m.push('عدد الطلاب ذوي الإعاقة أكبر من عدد الطلاب المشاركين.');
+ w.textContent=m.join(' ');
+}
+function pad(){
+ const c=$('#pad'),x=c.getContext('2d');let on=false;
+ if(card.sig){const im=new Image;im.onload=()=>x.drawImage(im,0,0);im.src=card.sig}
+ const pt=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};
+ c.onpointerdown=e=>{on=true;c.setPointerCapture(e.pointerId);x.lineWidth=2.2;x.lineCap=x.lineJoin='round';x.strokeStyle='#17353d';x.beginPath();x.moveTo(...pt(e))};
+ c.onpointermove=e=>{if(on){x.lineTo(...pt(e));x.stroke()}};
+ c.onpointerup=c.onpointercancel=()=>{if(on){on=false;card.sig=c.toDataURL();changed()}};
+}
+
+/* رسم البطاقة على A4 (794×1123) */
+const img=src=>new Promise(r=>{if(!src)return r(null);const i=new Image;i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
+async function draw(cv){
+ try{await Promise.race([Promise.all([400,700,800].map(w=>document.fonts.load(`${w} 16px Tajawal`,'ابت'))),new Promise(r=>setTimeout(r,2000))])}catch{}
+ const[lg,sg]=await Promise.all([img(logo),img(card.sig)]);
+ const S=2.4;cv.width=794*S;cv.height=1123*S;const x=cv.getContext('2d');x.scale(S,S);x.direction='rtl';x.textBaseline='middle';
+ const INK='#17353d',AC='#2f6f73',LN='#9dbbb9',SOFT='#e3efed',R=758,L=36,W=R-L;
+ const font=(s,w=400)=>x.font=`${w} ${s}px Tajawal, "Segoe UI", Tahoma, sans-serif`;
+ const rect=(a,b,w,h,f)=>{if(f){x.fillStyle=f;x.fillRect(a,b,w,h)}x.strokeStyle=LN;x.lineWidth=1;x.strokeRect(a,b,w,h)};
+ const say=(t,a,b,s=13,w=400,c=INK,al='right',max)=>{font(s,w);x.fillStyle=c;x.textAlign=al;x.fillText(t,a,b,max)};
+ const wrap=(t,w,s,wt=400)=>{font(s,wt);const out=[];for(const para of String(t).split('\n')){let line='';for(let word of para.split(/\s+/).filter(Boolean)){const test=line?line+' '+word:word;if(x.measureText(test).width<=w){line=test;continue}if(line)out.push(line);while(x.measureText(word).width>w){let n=word.length;while(n>1&&x.measureText(word.slice(0,n)).width>w)n--;out.push(word.slice(0,n));word=word.slice(n)}line=word}out.push(line)}return out};
+ const fit=(t,a,b,w,h,s=13,wt=400)=>{let l;do{l=wrap(t,w-12,s,wt)}while(l.length*s*1.3>h-4&&(s-=.5)>6);l.forEach((v,i)=>say(v,a+w/2,b+h/2+(i-(l.length-1)/2)*s*1.3,s,wt,INK,'center'))};
+ x.fillStyle='#fff';x.fillRect(0,0,794,1123);x.fillStyle=AC;x.fillRect(L,24,W,6);
+ if(lg){const k=Math.min(90/lg.width,82/lg.height);x.drawImage(lg,397-lg.width*k/2,38,lg.width*k,lg.height*k)}
+ let y=lg?132:54;
+ say(SCHOOL,397,y,16,700,AC,'center');y+=28;say(TITLE,397,y,22,800,INK,'center');y+=26;
+ const head=t=>{rect(L,y,W,25,AC);say(t,R-10,y+13,14,700,'#fff');y+=25};
+ /* صف من خانات (عنوان، قيمة) */
+ const row=(cells,h=30)=>{let a=R;const tw=cells.reduce((s,c)=>s+c[2],0);for(const[l,v,f,lw]of cells){const w=W*f/tw;rect(a-lw,y,lw,h,SOFT);fit(l,a-lw,y,lw,h,12.5,700);rect(a-w,y,w-lw,h);fit(v||'',a-w,y,w-lw,h,13);a-=w}y+=h};
+ head('بيانات البرنامج');row([['اسم البرنامج',card.name,1,150]]);row([['المجال',card.field,1,150],['عدد حصص البرنامج',card.periods,1,150]]);row([['الفصل الدراسي',card.term,1,150]]);y+=7;
+ head('مدة التنفيذ');
+ const date=p=>`${card[p+'D']||'    '} / ${card[p+'M']||'    '} / ${card[p+'Y']||'      '}هـ`;
+ for(const[p,l]of[['s','بداية التنفيذ'],['e','نهاية التنفيذ']]){rect(R-150,y,150,30,SOFT);say(l,R-75,y+15,12.5,700,INK,'center');let a=R-150;for(const[t,w]of[['اليوم: '+(card[p+'Day']||''),160],['الأسبوع: '+(card[p+'Week']||''),200],['التاريخ: '+date(p),W-510]]){rect(a-w,y,w,30);fit(t,a-w,y,w,30,13);a-=w}y+=30}y+=7;
+ head('بيانات التنفيذ');row([['الصف',card.grade,1,110],['المعلم المنفذ',card.teacher,1,110]]);row([['عدد الطلاب المشاركين',card.students,1,180],['عدد الطلاب المشاركين من ذوي الإعاقة',card.disabled,1,240]]);row([['عدد أولياء الأمور المشاركين في البرنامج',card.parents,1,260]]);y+=7;
+ head('منصة مدرستي (أيقونة التنفيذ)');
+ CHOICES.forEach(([n],i)=>{const w=W/4,a=R-(i+1)*w,on=card.platform.includes(n);rect(a,y,w,32,on?SOFT:null);x.strokeStyle=AC;x.lineWidth=1.4;x.strokeRect(a+w-28,y+9,14,14);if(on){x.beginPath();x.lineWidth=2.4;x.moveTo(a+w-25,y+16);x.lineTo(a+w-22,y+20);x.lineTo(a+w-16,y+12);x.stroke()}say(n,a+w-36,y+17,13,on?700:400)});y+=39;
+ head('الشراكات المجتمعية');row([['عدد الشراكات المجتمعية',card.pCount,1,200]],28);
+ const ps=card.partners.map(p=>p.trim()).filter(Boolean),n=Math.max(1,Math.ceil(ps.length/2)),ph=Math.max(52,n*19+8);
+ rect(R-200,y,200,ph,SOFT);say('أسماء الشراكات المجتمعية',R-100,y+ph/2,12.5,700,INK,'center');rect(L,y,W-200,ph);
+ ps.forEach((p,i)=>{const cw=(W-200)/2;say(`${i+1}. ${p}`,R-210-(i%2)*cw,y+14+Math.floor(i/2)*19,12,400,INK,'right',cw-16)});y+=ph+7;
+ /* الملاحظات تملأ المساحة المتبقية */
+ head('الملاحظات');const AY=942,nh=AY-y-8;rect(L,y,W,nh);
+ let fs=13.5,lines;do{lines=wrap((card.notes||'').trim(),W-20,fs)}while(lines.length*fs*1.45>nh-10&&(fs-=.5)>5);
+ lines.forEach((t,i)=>say(t,R-10,y+6+fs*.7+i*fs*1.45,fs));
+ y=AY;head('الاعتماد');
+ [['رائد النشاط',LEADER,'',null],['المعلم المنفذ',card.teacher,card.tDate,sg],['مدير المدرسة',PRINCIPAL,'',null]].forEach(([r,name,d,s],i)=>{const w=W/3,a=R-(i+1)*w;rect(a,y,w,112);rect(a,y,w,24,SOFT);say(r,a+w/2,y+13,13,700,INK,'center');say('الاسم: '+(name||''),a+w-10,y+42,13,400,INK,'right',w-20);say('التاريخ: '+(d||''),a+w-10,y+66,13,400,INK,'right',w-20);say('التوقيع:',a+w-10,y+92);if(s)x.drawImage(s,a+30,y+74,118,36)});
+ y+=112;say('* '+NOTICE,397,1097,11,500,AC,'center',W);
+}
+
+/* ملف PDF من صفحة A4 واحدة */
+function pdf(cv){
+ const jpg=atob(cv.toDataURL('image/jpeg',.94).split(',')[1]),c='q 595.28 0 0 841.89 0 0 cm /I Do Q';
+ const o=['<</Type/Catalog/Pages 2 0 R>>','<</Type/Pages/Kids[3 0 R]/Count 1>>','<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.28 841.89]/Resources<</XObject<</I 4 0 R>>>>/Contents 5 0 R>>',`<</Type/XObject/Subtype/Image/Width ${cv.width}/Height ${cv.height}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${jpg.length}>>\nstream\n${jpg}\nendstream`,`<</Length ${c.length}>>\nstream\n${c}\nendstream`];
+ let s='%PDF-1.4\n';const off=o.map((b,i)=>{const p=s.length;s+=`${i+1} 0 obj\n${b}\nendobj\n`;return p});
+ const xr=s.length;s+=`xref\n0 6\n0000000000 65535 f \n${off.map(p=>String(p).padStart(10,'0')+' 00000 n \n').join('')}trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n${xr}\n%%EOF`;
+ return new Blob([Uint8Array.from(s,ch=>ch.charCodeAt(0))],{type:'application/pdf'});
+}
+async function give(filename,blob){
+ if(hosted){await boot;if(!downloads){toast('التنزيل غير متاح في هذا العرض. استخدم نسخة الملف (HTML).');return}try{await downloads.save({filename,data:blob})}catch{toast('لم يكتمل التنزيل.')}return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+}
+async function setLogo(file){
+ const url=await new Promise(r=>{const f=new FileReader;f.onload=()=>r(f.result);f.readAsDataURL(file)});
+ const im=await img(url);if(!im){toast('تعذّرت قراءة الصورة. اختر ملف PNG أو JPG.');return}
+ const k=Math.min(1,260/Math.max(im.width||260,im.height||260)),c=document.createElement('canvas');c.width=(im.width||260)*k;c.height=(im.height||260)*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+ const data=c.toDataURL('image/png');await boot;
+ if(db){try{await db.doc('settings/school').set({logo:data})}catch{toast('رفع الشعار متاح لمالك الصفحة ومحرريها فقط.');return}}
+ else if(!ls.set('ac.logo',data)){toast('تعذّر حفظ الشعار.');return}
+ logo=data;logoUI();if(view==='preview')render();toast('تم حفظ الشعار.');
+}
+async function restore(file){
+ try{const list=JSON.parse(await file.text()).cards.filter(c=>c&&c.name).map(clean);await boot;
+  if(db){for(const c of list)await db.doc('cards/'+c.id).set(c)}
+  else{const m=new Map([...cards,...list].map(c=>[c.id,c]));if(!ls.set('ac.cards',[...m.values()]))throw 0;cards=[...m.values()];counts();render()}
+  toast(`استُعيد من النسخة: ${list.length}.`)}catch{toast('تعذّرت استعادة الملف. تأكد أنه نسخة احتياطية من هذا التطبيق.')}
+}
+
+$('#app').addEventListener('input',e=>{
+ const t=e.target,k=t.dataset.k;
+ if(t.dataset.p!==undefined){card.partners[t.dataset.p]=t.value;changed();return}
+ if(!k)return;card[k]=t.value;
+ if(/^[se][DMY]$/.test(k)){const p=k[0],d=weekday(card[p+'Y'],card[p+'M'],card[p+'D']);if(d!==null){card[p+'Day']=DAYS[d]||'';$('#f-'+p+'Day').value=card[p+'Day']}}
+ changed();warn();
+});
+$('#app').addEventListener('change',e=>{if(e.target.id==='logoFile'&&e.target.files[0])setLogo(e.target.files[0]);if(e.target.id==='imp'&&e.target.files[0])restore(e.target.files[0]);if(e.target.id?.startsWith('logo')||e.target.id==='imp')e.target.value=''});
+let delArm='';
+$('#app').addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.go)return go(d.go);
+ if(d.choice){const i=card.platform.indexOf(d.choice);i<0?card.platform.push(d.choice):card.platform.splice(i,1);b.setAttribute('aria-pressed',i<0);return changed()}
+ if(d.delp!==undefined){card.partners.splice(+d.delp,1);changed();return render()}
+ if(d.edit||d.show){const c=cards.find(c=>c.id===(d.edit||d.show));if(c&&open_(clean(JSON.parse(JSON.stringify(c))),c.id))go(d.edit?'home':'preview');return}
+ if(d.del){if(delArm!==d.del){delArm=d.del;b.textContent='اضغط للتأكيد';return}delArm='';return remove(d.del)}
+ if(b.id==='logoBtn')return $('#logoFile').click();
+ switch(d.act){
+  case'new':if(open_(blank(),'new')){go('home');toast('بطاقة جديدة جاهزة للتعبئة.')}break;
+  case'home':go('home');break;case'list':go('list');break;case'preview':go('preview');break;
+  case'save':save();break;
+  case'addp':card.partners.push('');changed();render();$('#f-p'+(card.partners.length-1)).focus();break;
+  case'clearsig':card.sig='';changed();render();break;
+  case'pdf':{const cv=$('#sheet');await draw(cv);give(`بطاقة نشاط ${(card.name||'').replace(/[^\p{L}\p{N} _-]/gu,'').slice(0,40)}.pdf`,pdf(cv));break}
+  case'print':{await draw($('#sheet'));const p=$('#printimg');p.src=$('#sheet').toDataURL('image/png');await p.decode();window.print();break}
+  case'export':give('نسخة احتياطية لبطاقات النشاط.json',new Blob([JSON.stringify({cards})],{type:'application/json'}));break;
+  case'import':$('#imp').click();break;
+ }
+});
+document.documentElement.lang='ar';document.documentElement.dir='rtl';
+logoUI();render();
+})();
+</script>
+</body>
+</html>
